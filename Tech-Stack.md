@@ -1,0 +1,13 @@
+# Tech Stack
+
+## Frontend
+- ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) **React** – Component-based UI framework  
+- ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) **TypeScript** – Primary language  
+- ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) **Vite** – Build tool and development server  
+- ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white) **Tailwind CSS** – Styling  
+- ![Shadcn](https://img.shields.io/badge/Shadcn-000000?style=for-the-badge) **Shadcn** – Standardized components  
+- ![Lucide-React](https://img.shields.io/badge/Lucide-React-000000?style=for-the-badge) **Lucide-React** – Icons  
+
+## Backend / Database
+- ![Convex](https://img.shields.io/badge/Convex-00BFFF?style=for-the-badge) **Convex** – Backend platform for real-time database and serverless functions  
+- ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white) **Node.js** – Runtime environment
