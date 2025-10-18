@@ -1,5 +1,3 @@
-# Installation & Setup
-
 This guide will help you get StoryForge running on your local machine.
 
 ---
