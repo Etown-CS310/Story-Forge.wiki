@@ -5,6 +5,7 @@
 - ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white) – Styling  
 - ![Shadcn](https://img.shields.io/badge/Shadcn-000000?style=for-the-badge) – Standardized components  
 - ![Lucide-React](https://img.shields.io/badge/Lucide-React-000000?style=for-the-badge) – Icons  
+- ![Mermaid](https://img.shields.io/badge/Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white) - Diagrams
 
 ## Backend / Database
 - ![Convex](https://img.shields.io/badge/Convex-00BFFF?style=for-the-badge) – Backend platform for real-time database and serverless functions  
