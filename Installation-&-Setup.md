@@ -91,7 +91,7 @@ OPENAI_API_KEY=sk-************************
 
 Your key is stored securely on Convex’s backend — it will not be exposed in .env.local or client code.
 
-## Step 5: Run the Development Server
+## Step 6: Run the Development Server
 
 In the same terminal (or a new one), start the local development server:
 ```bash
