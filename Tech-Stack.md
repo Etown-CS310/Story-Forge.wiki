@@ -10,3 +10,4 @@
 ## Backend / Database
 - ![Convex](https://img.shields.io/badge/Convex-00BFFF?style=for-the-badge) – Backend platform for real-time database and serverless functions  
 - ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white) – Runtime environment
+- ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white) – Generative AI API integration for language and reasoning models
