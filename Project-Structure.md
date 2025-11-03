@@ -17,6 +17,7 @@
 │   │   ├── stories.ts
 │   │   └── visualization.ts
 │   │
+│   ├── ai.ts
 │   ├── auth.config.ts
 │   ├── debug.ts
 │   ├── myFunctions.ts
@@ -36,6 +37,7 @@
 │   │   └── ui/
 │   │       │
 │   │       ├── story/
+│   │       │   ├── AIAssistant.tsx
 │   │       │   ├── index.ts
 │   │       │   ├── NewStoryCard.tsx
 │   │       │   ├── SessionTile.tsx
