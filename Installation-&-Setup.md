@@ -67,7 +67,29 @@ Open `.env.local` in your code editor and fill in your actual values:
 - **VITE_CONVEX_URL**: Copy from the `npx convex dev` output above
 - **VITE_WORKOS_CLIENT_ID**: Get from your [WorkOS Dashboard](https://dashboard.workos.com/)
 - **VITE_WORKOS_REDIRECT_URI**: Use `http://localhost:5173/callback` for local development
-- **VITE_OPENAI_API_KEY**: Get from your [OpenAI Platform](https://platform.openai.com/api-keys)
+
+## Step 5: Add Your OpenAI API Key to Convex
+
+StoryForge’s AI Assistant requires access to OpenAI’s API. Get your API key from the [OpenAI Dashboard](https://platform.openai.com/api-keys).
+
+Store it securely in Convex’s environment storage by running:
+
+``` bash
+npx convex env set OPENAI_API_KEY sk-your-openai-key-here
+```
+
+
+Verify it’s set:
+``` bash
+npx convex env list
+```
+
+You should see:
+``` bash
+OPENAI_API_KEY=sk-************************
+```
+
+Your key is stored securely on Convex’s backend — it will not be exposed in .env.local or client code.
 
 ## Step 5: Run the Development Server
 
