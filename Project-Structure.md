@@ -121,12 +121,13 @@ File | Purpose
 -- | --
 vite.config.ts | Vite build tool configuration
 tsconfig.json | TypeScript compiler options
+tsconfig.app.json, tsconfig.node.json | TypeScript compiler options | Scoped TypeScript configurations for frontend and Node/Convex code
 package.json | Project dependencies and scripts
 eslint.config.js | Code linting rules
 prettier.config.mjs | Code formatting rules
 components.json | shadcn/ui components configuration
 .env.local | Environment variables (not in version control)
-
+.env.local.example | Example of environment variable structure
 
 <hr>
 </body></html>
