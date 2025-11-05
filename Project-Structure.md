@@ -34,6 +34,7 @@
 │   │
 │   ├── components/
 │   │   │
+│   │   └── ThemeToggle.tsx
 │   │   └── ui/
 │   │       │
 │   │       ├── story/
@@ -54,24 +55,26 @@
 │   │
 │   └── lib/
 │       └── utils.ts
+│   └── App.tsx
+│   └── ConvexProviderWithAuthKit.tsx
+│   └── ErrorBoundary.tsx
+│   └── index.css
+│   └── main.tsx
+│   └── vite-env.d.ts
 │
 ├── .env.local
 ├── .env.local.example
 ├── .gitignore
 ├── .prettierignore
-├── App.tsx
 ├── components.json
-├── ConvexProviderWithAuthKit.tsx
-├── ErrorBoundary.tsx
 ├── eslint.config.js
-├── index.css
 ├── index.html
 ├── LICENSE
-├── main.tsx
 ├── package-lock.json
 ├── package.json
 ├── prettier.config.mjs
 ├── README.md
+├── tailwind.config.js
 ├── tsconfig.app.json
 ├── tsconfig.json
 ├── tsconfig.node.json
