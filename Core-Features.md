@@ -1,5 +1,3 @@
-# 📚 Core Features Wiki
-
 ## 🔐 Authentication
 
 ### Sign-Up/Sign-In Functionality
