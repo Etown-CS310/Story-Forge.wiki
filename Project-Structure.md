@@ -87,19 +87,28 @@
 <ul>
 <li><strong><code>_generated/</code></strong> - Auto-generated API types and definitions</li>
 <li><strong><code>queries/</code></strong> - Database query functions for stories and visualizations</li>
+<li><strong><code>ai.ts</code></strong> - Backend integration with AI services for generating or enhancing story content</li>
 <li><strong><code>auth.config.ts</code></strong> - Authentication and authorization setup</li>
-<li><strong><code>schema.ts</code></strong> - Database schema and table definitions</li>
+<li><strong><code>debug.ts</code></strong> - Utilities for debugging Convex functions and server behavior</li>
 <li><strong><code>myFunctions.ts</code></strong> - Custom backend functions</li>
+<li><strong><code>schema.ts</code></strong> - Database schema and table definitions</li>
 <li><strong><code>ui.ts</code></strong> - UI-related backend logic</li>
+<li><strong><code>README.md</code></strong> - Backend documentation and development guidelines</li>
+<li><strong><code>tsconfig.json</code></strong> - TypeScript configuration specific to Convex backend</li>
 </ul>
 <h3><strong><code>/src</code></strong></h3>
 <p>Frontend React application source code built with TypeScript and Vite.</p>
 <ul>
 <li><strong><code>components/ui/</code></strong> - Reusable UI components library</li>
 <li><strong><code>components/ui/story/</code></strong> - Story-specific React components (editor, viewer, cards)</li>
+<li><strong><code>components/ThemeToggle.tsx</code></strong> - Theme switcher for light/dark mode</li>
 <li><strong><code>lib/</code></strong> - Utility functions, helpers, and shared logic</li>
 <li><strong><code>App.tsx</code></strong> - Main application component</li>
+<li><strong><code>ConvexProviderWithAuthKit.tsx</code></strong> - Connects frontend authentication with Convex backend</li>
+<li><strong><code>ErrorBoundary.tsx</code></strong> - Global error handler for React rendering issues</li>
+<li><strong><code>index.css</code></strong> - Global styles and Tailwind CSS imports</li>
 <li><strong><code>main.tsx</code></strong> - Application entry point</li>
+<li><strong><code>vite-env.d.ts</code></strong> - TypeScript definitions for Vite environment variables</li>
 </ul>
 <h3><strong><code>/public</code></strong></h3>
 <p>Static assets served directly (images, fonts, etc.)</p>
