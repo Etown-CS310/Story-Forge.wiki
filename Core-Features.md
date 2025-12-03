@@ -69,6 +69,13 @@ When creating a new story, users can configure:
 **Scene Editing:**
 - 🏷️ **Scene Title** - Edit and save scene titles independently
 - 📝 **Scene Content** - Edit scene text with rich text area
+- 🖼️ **Scene Images** - Add visual content to scenes:
+  - 📤 **Upload Image** - Add images to any scene (JPG, PNG, GIF, WebP)
+  - 📏 **Size Limit** - Maximum 10MB per image
+  - 👁️ **Image Preview** - View uploaded images in editor
+  - 🗑️ **Remove Image** - Delete images with confirmation
+  - 🔄 **Replace Image** - Upload new image automatically replaces old one
+  - ☁️ **Cloud Storage** - Images stored securely in Convex storage
 - 💾 **Separate Save Controls** - Save title and content independently
 - ⚠️ **Unsaved Changes Warning** - Alerts before losing unsaved edits when:
   - Switching to another scene
@@ -183,9 +190,11 @@ When creating a new story, users can configure:
 **Interactive Reading:**
 - 💬 **Chat Timeline** - Story content displayed as conversation:
   - 📖 **Narrator Messages** - Story content from scenes
+  - 🖼️ **Scene Images** - Uploaded images display within story messages
   - 👤 **User Choices** - Your selected paths shown in timeline
   - 🎭 **Character Messages** - Different roles displayed with visual distinction
   - 📊 **Message Metadata** - Author and role information for each message
+  - 🔄 **Loading States** - Smooth loading indicators for images
 
 **Reading Modes:**
 - 👆 **Manual Mode** - Reader controls progression:
@@ -212,9 +221,11 @@ When creating a new story, users can configure:
 - 🔄 **Auto-Retry Logic** - Automatic retry for failed operations
 - 📝 **Error Messages** - Clear, actionable error descriptions
 - 🛡️ **Input Validation** - Real-time validation for all user inputs
+- 🖼️ **Image Upload Validation** - File type and size verification with user feedback
 
 ### Performance
 - ⚡ **Debounced Search** - Optimized search with 250ms delay
 - 🎯 **Lazy Loading** - Components load only when needed
 - 🔄 **Real-Time Sync** - Convex real-time database updates
 - 💾 **Efficient State Management** - Optimized React state handling
+- ☁️ **Secure File Storage** - Images stored with signed URLs and automatic cleanup
