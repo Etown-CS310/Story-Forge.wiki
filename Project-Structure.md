@@ -20,9 +20,11 @@
 │   ├── ai.ts
 │   ├── auth.config.ts
 │   ├── debug.ts
+│   ├── image.ts
 │   ├── myFunctions.ts
 │   ├── README.md
 │   ├── schema.ts
+│   ├── suggestions.ts
 │   ├── tsconfig.json
 │   └── ui.ts
 │
@@ -34,32 +36,39 @@
 │   │
 │   ├── components/
 │   │   │
-│   │   └── ThemeToggle.tsx
+│   │   ├── ThemeToggle.tsx
 │   │   └── ui/
 │   │       │
 │   │       ├── story/
 │   │       │   ├── AIAssistant.tsx
+│   │       │   ├── ImageUpload.tsx
 │   │       │   ├── index.ts
 │   │       │   ├── NewStoryCard.tsx
+│   │       │   ├── SavedSuggestionsViewer.tsx
 │   │       │   ├── SessionTile.tsx
 │   │       │   ├── SessionView.tsx
+│   │       │   ├── StoryDialog.tsx
+│   │       │   ├── StoryDialogToolTip.tsx
 │   │       │   ├── StoryEditor.tsx
 │   │       │   ├── StoryGraphViewer.tsx
 │   │       │   └── StoryRow.tsx
 │   │       │
 │   │       ├── button.tsx
 │   │       ├── card.tsx
+│   │       ├── dialog.tsx
 │   │       ├── input.tsx
 │   │       ├── scroll-area.tsx
-│   │       └── storyplay.tsx
+│   │       ├── storyplay.tsx
+│   │       ├── textarea.tsx
+│   │       └── tooltip.tsx
 │   │
-│   └── lib/
-│       └── utils.ts
-│   └── App.tsx
-│   └── ConvexProviderWithAuthKit.tsx
-│   └── ErrorBoundary.tsx
-│   └── index.css
-│   └── main.tsx
+│   ├── lib/
+│   │   └── utils.ts
+│   ├── App.tsx
+│   ├── ConvexProviderWithAuthKit.tsx
+│   ├── ErrorBoundary.tsx
+│   ├── index.css
+│   ├── main.tsx
 │   └── vite-env.d.ts
 │
 ├── .env.local
