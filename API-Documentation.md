@@ -120,6 +120,7 @@ const graph = useQuery(api.ui.getStoryGraph, { storyId: story._id });
       "role": "narrator",
       "title": "Opening Scene",
       "content": "The adventure begins...",
+      "imageStorageId": "storage456",
       "metadata": {},
       "version": 1,
       "createdBy": "user123"
@@ -324,6 +325,171 @@ null  // Success returns null
 **Error Handling:**
 - Throws error if edgeId doesn't exist
 - No validation on whether edge is in use
+
+---
+
+### Image Management
+
+#### `generateUploadUrl` (Mutation)
+Generate a secure upload URL for an image file.
+
+**Type:** Mutation (Write)  
+**Access:** Public (Authenticated)  
+**Endpoint:** `api.image.generateUploadUrl`
+
+**Parameters:**
+```typescript
+{}  // No parameters required
+```
+
+**Example Usage:**
+```typescript
+const uploadUrl = await generateUploadUrl();
+```
+
+**Example Response:**
+```json
+"https://convex-cloud-storage.s3.amazonaws.com/upload/..."  // Secure upload URL
+```
+
+**Error Handling:**
+- Returns a signed URL that expires after a short time
+- URL is single-use only
+
+---
+
+#### `attachImageToNode` (Mutation)
+Associate an uploaded image with a scene node.
+
+**Type:** Mutation (Write)  
+**Access:** Public (Authenticated)  
+**Endpoint:** `api.image.attachImageToNode`
+
+**Parameters:**
+```typescript
+{
+  nodeId: Id<"nodes">,       // Scene to attach image to
+  storageId: Id<"_storage">  // Storage ID from upload
+}
+```
+
+**Example Usage:**
+```typescript
+await attachImageToNode({
+  nodeId: "node123",
+  storageId: "storage456"
+});
+```
+
+**Example Response:**
+```json
+null  // Success returns null
+```
+
+**Error Handling:**
+- Throws "Node not found" if nodeId doesn't exist
+- Throws "File not found" if storageId doesn't exist
+- Throws "Image must be smaller than 10MB" if file exceeds size limit
+- Throws "File must be an image" if file is not an image type
+- Automatically deletes old image if node already has one
+
+---
+
+#### `removeImageFromNode` (Mutation)
+Remove image from a scene node.
+
+**Type:** Mutation (Write)  
+**Access:** Public (Authenticated)  
+**Endpoint:** `api.image.removeImageFromNode`
+
+**Parameters:**
+```typescript
+{
+  nodeId: Id<"nodes">  // Scene to remove image from
+}
+```
+
+**Example Usage:**
+```typescript
+await removeImageFromNode({ nodeId: "node123" });
+```
+
+**Example Response:**
+```json
+null  // Success returns null
+```
+
+**Error Handling:**
+- Throws "Node not found" if nodeId doesn't exist
+- Deletes image from storage if it exists
+- Removes reference from node
+
+---
+
+#### `getNodeImageUrl` (Query)
+Get the signed URL for a scene's image.
+
+**Type:** Query (Read-only)  
+**Access:** Public  
+**Endpoint:** `api.image.getNodeImageUrl`
+
+**Parameters:**
+```typescript
+{
+  nodeId: Id<"nodes">  // Scene to get image URL for
+}
+```
+
+**Example Usage:**
+```typescript
+const imageUrl = useQuery(api.image.getNodeImageUrl, { nodeId: "node123" });
+```
+
+**Example Response:**
+```json
+"https://convex-cloud-storage.s3.amazonaws.com/..."  // Signed image URL
+```
+
+**Error Handling:**
+- Returns null if node doesn't exist
+- Returns null if node has no image
+- Signed URL expires after a period of time
+
+---
+
+#### `getNodeImageMetadata` (Query)
+Get metadata for a scene's image.
+
+**Type:** Query (Read-only)  
+**Access:** Public  
+**Endpoint:** `api.image.getNodeImageMetadata`
+
+**Parameters:**
+```typescript
+{
+  nodeId: Id<"nodes">  // Scene to get image metadata for
+}
+```
+
+**Example Usage:**
+```typescript
+const metadata = useQuery(api.image.getNodeImageMetadata, { nodeId: "node123" });
+```
+
+**Example Response:**
+```json
+{
+  "_id": "storage456",
+  "_creationTime": 1234567890000,
+  "contentType": "image/jpeg",
+  "sha256": "abc123...",
+  "size": 524288
+}
+```
+
+**Error Handling:**
+- Returns null if node doesn't exist
+- Returns null if node has no image
 
 ---
 
@@ -999,7 +1165,7 @@ StoryForge uses OpenAI's Chat Completions API for all AI features.
 #### Chat Completions Endpoint
 
 **Method:** POST  
-**Endpoint:** `/v1/messages` (Note: StoryForge uses `/v1/chat/completions` internally)  
+**Endpoint:** `/v1/chat/completions`  
 **Full URL:** `https://api.openai.com/v1/chat/completions`
 
 **Request Headers:**
@@ -1194,14 +1360,15 @@ VITE_WORKOS_REDIRECT_URI=http://localhost:5173/callback
 ## Rate Limits
 
 ### Convex APIs
-- **Query/Mutation Rate Limit:** 1000 requests per minute per user
+- **Query/Mutation Rate Limit:** 1,000 requests per minute per user
 - **Action Rate Limit:** 100 requests per minute per user
 - **Storage Rate Limit:** 1 GB total storage per deployment
+- **File Upload Limit:** 10 MB per file
 
 ### OpenAI API
 - **Rate Limit:** Depends on your OpenAI plan
 - **Token Limits:**
-  - Request: 4096 tokens max for gpt-4o-mini
+  - Request: 4,096 tokens max for gpt-4o-mini
   - Response: Configurable via `max_tokens` parameter
 - **Retry Strategy:** Exponential backoff for 429 errors
 
@@ -1220,6 +1387,7 @@ VITE_WORKOS_REDIRECT_URI=http://localhost:5173/callback
 3. **Debounce search queries** - Use `useDebouncedCallback` for search
 4. **Cache query results** - Convex automatically caches queries
 5. **Validate inputs** - Use Convex validators for all parameters
+6. **Use proper file types** - Only upload supported image formats (JPG, PNG, GIF, WebP)
 
 ### Security
 1. **Never expose API keys** - Use environment variables
@@ -1227,6 +1395,7 @@ VITE_WORKOS_REDIRECT_URI=http://localhost:5173/callback
 3. **Sanitize inputs** - Escape special characters for Mermaid
 4. **Use HTTPS only** - All API calls use secure connections
 5. **Implement rate limiting** - Prevent abuse with request throttling
+6. **Validate file uploads** - Check file types and sizes before processing
 
 ### Performance
 1. **Minimize API calls** - Batch operations when possible
@@ -1234,6 +1403,7 @@ VITE_WORKOS_REDIRECT_URI=http://localhost:5173/callback
 3. **Lazy load components** - Only load when needed
 4. **Cache AI responses** - Save suggestions to database
 5. **Paginate large datasets** - Use Convex pagination for lists
+6. **Use signed URLs** - Leverage Convex's automatic URL expiration for security
 
 ---
 
@@ -1243,9 +1413,3 @@ For API issues:
 - **Convex:** https://docs.convex.dev
 - **OpenAI:** https://platform.openai.com/docs
 - **WorkOS:** https://workos.com/docs
-
-For StoryForge-specific issues:
-- Check error messages in browser console
-- Review environment variable configuration
-- Verify API key permissions
-- Contact support with error details
