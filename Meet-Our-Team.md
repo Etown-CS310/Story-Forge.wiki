@@ -27,7 +27,7 @@ Oversees project development and architecture, with expertise in backend systems
 
 ### Matthew Smith
 
-<img align="right" src="hhttps://media.licdn.com/dms/image/v2/D4E03AQGmRxVez1EMWg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728271417605?e=1766620800&v=beta&t=JplS24-kGto2PFh6s03Go4yHj5NrSsSPnR30vhH6Mwk" alt="Matthew Smith" width="270" style="border-radius: 10px; margin-left: 20px;">
+<img align="right" src="https://media.licdn.com/dms/image/v2/D4E03AQGmRxVez1EMWg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728271417605?e=1766620800&v=beta&t=JplS24-kGto2PFh6s03Go4yHj5NrSsSPnR30vhH6Mwk" alt="Matthew Smith" width="270" style="border-radius: 10px; margin-left: 20px;">
 
 **Project Manager / Full-Stack Developer**
 
