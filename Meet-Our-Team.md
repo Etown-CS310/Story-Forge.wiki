@@ -7,7 +7,7 @@ Our team is dedicated to building an innovative platform for creating and experi
 
 ### James Buck
 
-<img align="right" src="https://media.licdn.com/dms/image/v2/D4E03AQH78bD8iqcDJQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1698298035324?e=1766620800&v=beta&t=wCcR5y9paef-Xd4HhzM0_r2XlZXZgAB3d5PEeBUHB3c" alt="James Buck" width="270" style="border-radius: 10px; margin-left: 20px;">
+<img align="right" src="https://github.com/MSmit99/MSmit99.github.io/blob/main/global-media/buckj.jpeg" alt="James Buck" width="270" style="border-radius: 10px; margin-left: 20px;">
 
 **Project Lead / Full-Stack Developer**
 
